@@ -1,0 +1,164 @@
+<!-- update -->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Package Details</title>
+
+    <!-- Import Materialize CSS & Google Fonts -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+
+    <!-- Custom styles -->
+    <style>
+        body {
+            background: url('/images/button.jpg') no-repeat center center/cover;
+            background-attachment: fixed;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .form-container {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.4); /* darker for visibility */
+          backdrop-filter: blur(20px);
+          -webkit-backdrop-filter: blur(20px);
+          border-radius: 20px;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+          padding: 30px;
+          width: 700px;
+          color: #fff;
+          border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card h5 {
+            color: #fff;
+        }
+
+        .input-field input,
+        .input-field textarea {
+            color: #fff;
+        }
+
+        .input-field label {
+            color: #fff;
+        }
+
+        .input-field input:focus + label,
+        .input-field textarea:focus + label {
+            color: #fff !important;
+        }
+
+        .input-field input:focus,
+        .input-field textarea:focus {
+            border-bottom: 1px solid #fff !important;
+            box-shadow: 0 1px 0 0 #fff !important;
+        }
+
+        textarea.materialize-textarea {
+            min-height: 100px;
+        }
+
+        .inclusion-input {
+            margin-bottom: 10px;
+        }
+
+        .update-btn {
+      position: relative;
+      height: 50px;
+      width: 100%;
+      border-radius: 20px;
+      text-decoration: none;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: 'Orbitron', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      overflow: hidden;
+      box-shadow: 0 0 10px #1da011, 0 0 20px #1da011, 0 0 30px #1da011;
+      background: #154602;
+      border: 2px solid #1da011;
+      transition: all 0.3s ease-in-out;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .update-btn:hover {
+      box-shadow: 0 0 20px #d1c1d0, 0 0 40px #d1c1d0, 0 0 60px #d1c1d0;
+      border-color: #d1c1d0;
+    }
+
+    .update-btn > span {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.6);
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: ripples 0.6s linear;
+    }
+    </style>
+</head>
+<body>
+
+<div class="container form-container">
+    <div class="card z-depth-3">
+        <h5 class="center-align">Package Details</h5>
+
+        <form action="/package/update" method="post">
+            <input type="hidden" name="id" th:value="${pkg.id}" />
+
+            <div class="input-field">
+                <input id="name" type="text" name="name" th:value="${pkg.name}" />
+                <label for="name">Package Name</label>
+            </div>
+
+            <div class="input-field">
+                <textarea id="description" class="materialize-textarea" name="description" th:text="${pkg.description}"></textarea>
+                <label for="description">Description</label>
+            </div>
+
+            <div>
+                <label style="color: #fff;">Package Inclusions</label>
+                <div th:each="inclusion, iterStat : ${inclusions}">
+                    <input type="hidden" name="inclusionIds" th:value="${inclusion.id}" />
+                    <div class="input-field inclusion-input">
+                        <input type="text" name="inclusions" th:value="${inclusion.inclusion}" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-field">
+                <input id="maxPersons" type="number" name="maxPersons" th:value="${pkg.maxPersons}" />
+                <label for="maxPersons">Maximum Persons</label>
+            </div>
+
+            <div class="input-field">
+                <input id="price" type="number" step="0.01" name="price" th:value="${pkg.price}" />
+                <label for="price">Price</label>
+            </div>
+
+            <div class="center-align">
+                <button type="submit" class="update-btn">Update Package</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Materialize JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+<!-- Initialize floating labels -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        M.updateTextFields();
+    });
+</script>
+
+</body>
+</html>

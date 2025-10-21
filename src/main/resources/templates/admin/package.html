@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Packages</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet"> <!-- Font for button -->
+
+
+  <style>
+    body {
+    margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: url('/images/packageBg.jpeg') no-repeat center center/cover;
+  min-height: 100vh;
+  background-attachment: fixed;
+  padding: 40px 20px;
+    }
+
+    .top-image {
+      display: block;
+      margin: 20px auto 0;
+      max-width: 35%;
+      height: auto;
+    }
+
+    .wrapper {
+      margin-top: 60px;
+      text-align: center;
+    }
+
+    .btns {
+      display: flex;
+      justify-content: center;
+    }
+
+    .neon-btn {
+        position: relative;
+        height: 70px;
+        width: 350px;
+        display: flex; /* Use Flexbox for centering */
+        align-items: center; /* Vertically center */
+        justify-content: center; /* Horizontally center */
+        border-radius: 40px;
+        text-decoration: none;
+        color: #000;
+        font-size: 15px;
+        font-weight: 700;
+        font-family: 'Orbitron', sans-serif;
+        text-transform: uppercase;
+       letter-spacing: 1.5px;
+       overflow: hidden;
+       box-shadow: 0 0 10px #036a20, 0 0 20px #036a20, 0 0 30px #036a20;
+       background: #ccffcc;
+       border: 2px solid #036a20;
+       transition: all 0.3s ease-in-out;
+       background: #ccffcc; 
+    }
+
+    .neon-btn:hover {
+      box-shadow: 0 0 20px #00ffe0, 0 0 40px #00ffe0, 0 0 60px #00ffe0;
+      border-color: #00ffe0;
+    }
+
+    .neon-btn > span {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.6);
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: ripples 0.6s linear;
+    }
+
+    @keyframes ripples {
+      0% {
+        width: 0px;
+        height: 0px;
+        opacity: 0.5;
+      }
+      100% {
+        width: 500px;
+        height: 500px;
+        opacity: 0;
+      }
+    }
+
+    .fixed-left {
+      position: fixed;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      width: 300px;
+      height: 700px;
+      z-index: 999;
+    }
+
+    /* Fixed right image */
+    .fixed-right {
+      position: fixed;
+      top: 50%;
+      right: 0;
+      transform: translateY(-50%);
+      width: 300px;
+      height: 700px;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Top Centered Image -->
+<img th:src="@{/images/pTitle.png}" alt="Top Centered Image" class="top-image">
+
+  <!-- Button Section -->
+  <div class="wrapper">
+    <div class="btns">
+      <a th:href="@{/admin/packageForm}" class="neon-btn">Create New Package</a>
+    </div>
+  </div>
+
+<div class="wrapper">
+  <div class="btns">
+    <a th:href="@{/admin/packageDetails}" class="neon-btn">Available Packages</a>
+  </div>
+</div>
+
+  <script>
+    const buttons = document.querySelectorAll(".neon-btn");
+    buttons.forEach((button) => {
+      button.onclick = function (e) {
+        let x = e.clientX - e.target.offsetLeft;
+        let y = e.clientY - e.target.offsetTop;
+        let ripple = document.createElement("span");
+        ripple.style.left = `${x}px`;
+        ripple.style.top = `${y}px`;
+        this.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+      };
+    });
+  </script>
+
+</body>
+</html>

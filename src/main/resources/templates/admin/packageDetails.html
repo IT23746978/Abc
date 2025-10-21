@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Package Details</title>
+  <style>
+    #fragmentContainer {
+      display: flex;
+      flex-wrap: wrap;           /* Allows fragments to wrap to next line if needed */
+      gap: 20px;                 /* Space between fragments */
+      justify-content: start;   /* Align items to the left */
+      padding: 20px;             /* Optional: adds space around the container */
+    }
+
+    .fragment-wrapper {
+      flex: 0 0 auto;            /* Prevent shrinking */
+    }
+  </style>
+
+</head>
+<body>
+
+<div id="fragmentContainer"></div>
+
+<script>
+  let currentIds = [];
+
+function pollForFragments() {
+  fetch('/api/fragment-ids')
+    .then(res => res.json())
+    .then(newIds => {
+      if (arraysEqual(newIds, currentIds)) return;
+
+      // Clear and reload all fragments with updated IDs
+      const container = document.getElementById('fragmentContainer');
+      container.innerHTML = '';
+      newIds.forEach(id => {
+        fetch(`/api/fragment-html?packageId=${id}`)
+          .then(res => res.text())
+          .then(html => {
+            container.insertAdjacentHTML('beforeend', html);
+          });
+      });
+
+      currentIds = newIds;
+    });
+}
+
+function arraysEqual(a, b) {
+  return Array.isArray(a) && Array.isArray(b) &&
+         a.length === b.length &&
+         a.every((val, index) => val === b[index]);
+}
+
+
+  function loadFragments(num) {
+    for (let i = 1; i <= num; i++) {
+      const index = currentCount + i;
+      fetch(`/api/fragment-html?packageId=${id}`)
+        .then(res => res.text())
+        .then(html => {
+          const container = document.getElementById('fragmentContainer');
+          container.insertAdjacentHTML('beforeend', html);
+        });
+    }
+  }
+
+  function reloadAllFragments(count) {
+    const container = document.getElementById('fragmentContainer');
+    container.innerHTML = ''; // Clear all fragments
+    for (let i = 1; i <= count; i++) {
+      fetch(`/api/fragment-html?packageId=${id}`)
+        .then(res => res.text())
+        .then(html => {
+          container.insertAdjacentHTML('beforeend', html);
+        });
+    }
+  }
+
+  setInterval(pollForFragments, 3000);
+</script>
+
+
+</body>
+</html>
+

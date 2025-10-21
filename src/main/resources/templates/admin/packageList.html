@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<div th:fragment="fragment" class="fragment-wrapper">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>Packages List</title>
+
+        <style>
+            body {
+              background: #fff;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              height: 100vh;
+              margin: 0;
+              font-family: sans-serif;
+<!--              background: url('/images/i.jpg') no-repeat center center/cover;-->
+              min-height: 100vh;
+              background-attachment: fixed;
+              padding: 40px 20px;
+            }
+
+            #video-bg {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      min-width: 100%;
+      min-height: 100%;
+      z-index: -1;
+      object-fit: cover;
+    }
+
+            .package-card {
+              background: #0e3e05;
+              padding: 90px 30px 30px;
+              border-radius: 20px;
+              width: 220px;
+              position: relative;
+              text-align: center;
+              box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+              border: 2px solid #24d824;
+              border-radius: 10px;
+              box-shadow: 0 0 10px
+            }
+
+             .circle-container {
+  position: absolute;
+  top: -30px; /* pulls the rectangle above the top border */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 100px;
+  z-index: 2;
+  border: 2px solid #e9f509;
+              border-radius: 10px;
+              box-shadow: 0 0 10px
+}
+
+.circle {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #076653, #e3ef26);
+  border-radius: 10px; /* optional: use 0 for sharp corners */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  box-shadow: 0 5px 15px rgba(255, 115, 0, 0.4);
+}
+
+
+            /* Vertical button container */
+            .button-container {
+              margin-top: 60px;
+              display: flex;
+              flex-direction: column;
+              gap: 10px;
+              align-items: center;
+            }
+
+            .button {
+              padding: 10px 20px;
+              border-radius: 50px;
+              font-size: 14px;
+              font-weight: bold;
+              border: none;
+              color: white;
+              cursor: pointer;
+              transition: all 0.3s ease;
+              box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+              width: 100%;
+            }
+
+            .button:hover {
+              box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+              transform: translateY(-3px);
+            }
+
+            .button:active {
+              transform: translateY(1px);
+              box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+            }
+
+            .button.view {
+              background: linear-gradient(45deg,#076653, #e3ef26);
+            }
+
+            .button.update {
+              background: linear-gradient(45deg,#076653, #e3ef26);
+            }
+
+            .button.delete {
+              background: linear-gradient(45deg,#076653, #e3ef26 );
+            }
+
+            .decorative-circle {
+              position: absolute;
+              border-radius: 50%;
+              opacity: 0.8;
+              z-index: 0;
+              background: linear-gradient(45deg,#076653, #e3ef26 );
+            }
+
+            .circle1 {
+              width:10px;
+              height: 10px;
+              top: 30px;
+              left: 10px;
+            }
+
+            .circle2 {
+              width: 30px;
+              height: 30px;
+              top: 80px;
+              left: 30px;
+            }
+
+            .circle3 {
+              width: 15px;
+              height: 15px;
+              top: 80px;
+              right: 10px;
+            }
+
+            .circle4 {
+              width: 25px;
+              height: 25px;
+              top: 80px;
+              right: 70px;
+            }
+
+            .circle5 {
+              width:10px;
+              height: 10px;
+              top: 80px;
+              left: 100px;
+            }
+
+            .circle6 {
+              width:10px;
+              height: 10px;
+              top: 15px;
+              right: 10px;
+            }
+
+            a.button {
+  text-decoration: none;
+}
+
+        </style>
+    </head>
+    <body>
+
+    <!-- Video Background -->
+    <video id="video-bg" autoplay muted loop playsinline>
+        <source src="/video/video.mp4" type="video/mp4">
+    </video>
+
+    <div class="package-card">
+        <div class="decorative-circle circle1"></div>
+        <div class="decorative-circle circle2"></div>
+        <div class="decorative-circle circle3"></div>
+        <div class="decorative-circle circle4"></div>
+        <div class="decorative-circle circle5"></div>
+        <div class="decorative-circle circle6"></div>
+
+        <div class="circle-container">
+            <div class="circle">
+                <h2 th:text="'Package ' + ${id}"></h2>
+            </div>
+            <div class="arc-bottom"></div>
+        </div>
+
+        <!-- Buttons stacked vertically -->
+        <div th:fragment="fragment(id)" class="fragment-wrapper">
+            <div class="button-container">
+                <a class="button view" th:href="@{/admin/packageListView/{id}(id=${id})}">View</a>
+                <a class="button update" th:href="@{/admin/packageListUpdate/{id}(id=${id})}">Update</a>
+                <a class="button delete" th:href="@{/admin/packageListDelete/{id}(id=${id})}">Delete</a>
+            </div>
+        </div>
+
+    </div>
+    </body>
+</div>
+</html>
